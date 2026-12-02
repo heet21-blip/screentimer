@@ -1,0 +1,29 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.hk.screentime"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.hk.screentime"
+        minSdk 28          // Android 9+: first version that reports screen off / lock events
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // Fixed personal-use key, so a new build installs over the old one and keeps your history.
+    signingConfigs {
+        debug {
+            storeFile file("debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
